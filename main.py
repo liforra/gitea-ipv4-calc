@@ -1,3 +1,11 @@
+import socket
+
+def valid_ip(address):
+    try: 
+        socket.inet_aton(address)
+        return True
+    except:
+        return False
 
 
 def dec2bin(ipaddr:str):
@@ -16,7 +24,20 @@ def bin2dec(ipaddr:str):
     out = out[:len(out)-1]
     return out
 
-
+def detect(inputs:str):
+    inarray= list(str(inputs))
+    if inarray[0] == "/":
+        return präfix2subnet(int(input[1:]))
+    if valid_ip(inputs):
+        ip = inputs
+        subnet = input('Now enter the subnet or prefix for this ip address: ')
+        if subnet[0] == "/":
+            präfix = subnet
+            subnet = präfix2subnet(int(subnet[1:]))
+            print(subnet)
+            print(ip+präfix)
+            
+        raise NotImplementedError('oops you found a secret')
 
 
 def präfix2subnet(präfix:int):
@@ -41,6 +62,10 @@ def präfix2subnet(präfix:int):
             outputstr = outputstr + bit      
     binip= outputstr[:len(outputstr)-1]
     return bin2dec(binip)
-userinput = int(input('Gib hier ein Präfix ein: '))
 
-print(präfix2subnet(userinput))
+
+
+
+userinput = input('Gib hier ein Präfix ein: ')
+
+print(detect(userinput))
