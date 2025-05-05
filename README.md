@@ -1,5 +1,6 @@
 # IPv4 Calculator
 This is a program made for school.
+AI Disclaimer: Not a single line of code comes from an AI. Unlike my other projects that have used AI.
 # Features
 - Calculate Prefix from IP
 - Calculate Subnet Mask from IP and Prefix
