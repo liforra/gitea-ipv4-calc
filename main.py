@@ -52,16 +52,22 @@ def networkid(ipaddr:str, subnet:str):
     return networkid
 
 def detect(inputs:str):
+    global isip
     inarray= list(str(inputs))
     if inarray[0] == "/":
+        isip = 0
         return präfix2subnet(int(inputs[1:]))
     if valid_ip(inputs):
+        isip = 1
         ip = inputs
         subnet = input('Now enter the Subnet Mask or Prefix for this IP Address: ')
+        global issubnet
         if subnet[0] == "/":
+            issubnet = 0
             präfix = subnet
             subnet = präfix2subnet(int(subnet[1:]))
         elif valid_ip(subnet):
+            issubnet = 1
             präfix=dec2bin(subnet).count('1')
             präfix= "/" + str(präfix)
         print(f"Subnet Mask: {subnet}")
@@ -90,7 +96,11 @@ def präfix2subnet(präfix:int):
         else:
             outputstr = outputstr + bit      
     binip= outputstr[:len(outputstr)-1]
-    print(f"Subnet Mask: {bin2dec(binip)}") 
+    mask = bin2dec(binip)
+    if isip:
+        return mask
+    else:
+        print(f"Subnet Mask: {mask}") 
 
 
 
