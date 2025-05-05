@@ -64,9 +64,9 @@ def detect(inputs:str):
         elif valid_ip(subnet):
             präfix=dec2bin(subnet).count('1')
             präfix= "/" + str(präfix)
-        print(subnet)
-        print(ip+präfix)
-        print(networkid(ip, subnet))
+        print(f"Subnet Mask: {subnet}")
+        print(f"IP Address: {ip+präfix}")
+        print(f"Network Address: {networkid(ip, subnet)}")
 
 
 def präfix2subnet(präfix:int):
@@ -90,12 +90,12 @@ def präfix2subnet(präfix:int):
         else:
             outputstr = outputstr + bit      
     binip= outputstr[:len(outputstr)-1]
-    return bin2dec(binip)
+    print(f"Subnet Mask: {bin2dec(binip)}") 
 
 
 
 
-userinput = input('Please enter an IP Address or a Prefix.')
+userinput = input('Please enter an IP Address or a Prefix: ')
 
 detect(userinput)
 
