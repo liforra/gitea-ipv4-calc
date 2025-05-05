@@ -12,7 +12,15 @@ def dec2bin(ipaddr:str):
     out = ""
     for octet in ipaddr.split('.'):
         octet = int(octet)
-        out = out + f"{octet:b}" + "."
+        bitsleft = 8-(len(f"{octet:b}"))
+        leftzeros = ""
+        while bitsleft > 0:
+            leftzeros = leftzeros + "0"
+            bitsleft = bitsleft -1
+        out = out + f"{leftzeros}" + f"{octet:b}" + "."
+
+        # Old implementation, this didnt account for zeros correctly (it didnt fill the bits if it was less then 8
+        # out = out + f"{octet:b}" + "."
     
     out = out[:len(out)-1]
     return out
@@ -24,20 +32,41 @@ def bin2dec(ipaddr:str):
     out = out[:len(out)-1]
     return out
 
+def networkid(ipaddr:str, subnet:str):
+    ipbin = dec2bin(ipaddr).replace(".", "")
+    subbin = dec2bin(subnet).replace(".", "")
+    i=0
+    networkid = ""
+    netid = ""
+    for bit in ipbin:
+        networkid = networkid + str(int(bit) and int(subbin[i]))
+        i = i +1
+    for bit in networkid:
+        i = i +1
+        if(i%8==0):
+            netid = netid + (bit+".")
+        else:
+            netid = netid + bit 
+    netid = netid.strip(".")
+    networkid = bin2dec(netid)
+    return networkid
+
 def detect(inputs:str):
     inarray= list(str(inputs))
     if inarray[0] == "/":
-        return präfix2subnet(int(input[1:]))
+        return präfix2subnet(int(inputs[1:]))
     if valid_ip(inputs):
         ip = inputs
-        subnet = input('Now enter the subnet or prefix for this ip address: ')
+        subnet = input('Now enter the Subnet Mask or Prefix for this IP Address: ')
         if subnet[0] == "/":
             präfix = subnet
             subnet = präfix2subnet(int(subnet[1:]))
-            print(subnet)
-            print(ip+präfix)
-            
-        raise NotImplementedError('oops you found a secret')
+        elif valid_ip(subnet):
+            präfix=dec2bin(subnet).count('1')
+            präfix= "/" + str(präfix)
+        print(subnet)
+        print(ip+präfix)
+        print(networkid(ip, subnet))
 
 
 def präfix2subnet(präfix:int):
@@ -66,6 +95,7 @@ def präfix2subnet(präfix:int):
 
 
 
-userinput = input('Gib hier ein Präfix ein: ')
+userinput = input('Please enter an IP Address or a Prefix.')
 
-print(detect(userinput))
+detect(userinput)
+
