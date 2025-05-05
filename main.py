@@ -97,7 +97,7 @@ def präfix2subnet(präfix:int):
             outputstr = outputstr + bit      
     binip= outputstr[:len(outputstr)-1]
     mask = bin2dec(binip)
-    if isip:
+    if  isip:
         return mask
     else:
         print(f"Subnet Mask: {mask}") 
